@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звіт — Документація розгортання та підтримки ПЗ</title>
+<style>
+  body { font-family: 'Times New Roman', Times, serif; font-size: 14pt; line-height: 1.35; max-width: 21cm; margin: 2cm auto; padding: 0 1.5cm; }
+  h1 { font-size: 16pt; text-align: center; margin-top: 24pt; margin-bottom: 18pt; }
+  h2 { font-size: 14pt; margin-top: 14pt; margin-bottom: 8pt; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  ul { margin: 6pt 0; padding-left: 1.5em; }
+  li { margin-bottom: 4pt; }
+  a { color: #0000FF; }
+  .note { font-size: 11pt; color: #666; margin-bottom: 12pt; }
+  table { border-collapse: collapse; width: 100%; margin: 10pt 0; }
+  th, td { border: 1px solid #000; padding: 6pt 8pt; text-align: left; font-size: 12pt; }
+  th { background: #f0f0f0; }
+  .sign { margin-top: 24pt; }
+</style>
+</head>
+<body>
+
+<p class="note"><strong>Як отримати файл Word:</strong> відкрийте цей файл у Microsoft Word (Файл → Відкрити), потім «Зберегти як» → «Документ Word (*.docx)».</p>
+
+<h1>ЗВІТ<br>з лабораторної роботи</h1>
+<h2>Тема: Документація для розгортання та підтримки програмного забезпечення</h2>
+
+<p><strong>Мета роботи:</strong> набути практичних навичок створення документації для розгортання та підтримки програмного забезпечення, включаючи інструкції для розробників, інженерів з розгортання та DevOps-фахівців.</p>
+
+<h2>Що зроблено</h2>
+<ul>
+  <li>Наведено короткий опис структурних елементів проєкту з діаграмою архітектури (веб-сервер, PHP, СУБД, файлове сховище) у <code>docs/architecture.md</code>.</li>
+  <li>У <code>README.md</code> створено покрокову інструкцію для розробника зі свіжою ОС: залежності, налаштування середовища, встановлення залежностей, створення БД, запуск у режимі розробки, базові команди.</li>
+  <li>Створено теку <code>docs</code> та інструкції для release engineer/DevOps: <code>docs/deployment.md</code> (розгортання в production), <code>docs/update.md</code> (оновлення системи та процедура відкату), <code>docs/backup.md</code> (стратегія та процедура резервного копіювання, відновлення).</li>
+  <li>Розроблено скрипти автоматизації: <code>docs/scripts/start-dev.sh</code>, <code>docs/scripts/start-prod.sh</code>, <code>docs/scripts/backup.sh</code>, <code>Procfile</code> (Foreman) для запуску додатку та пов’язаних процесів у dev/production.</li>
+  <li>Підготовлено рекомендації з резервного копіювання (типи копій, частота, процедура для БД та файлів, перевірка цілісності, автоматизація, відновлення).</li>
+</ul>
+
+<h2>Форма звіту</h2>
+<p>Уся документація розміщена у репозиторії проєкту:</p>
+
+<p><strong>1. Інструкція для розробників</strong></p>
+<ul>
+  <li>У файлі <code>README.md</code>: <a href="https://github.com/ghihgbnffghqwert/mewLab/blob/main/README.md">https://github.com/ghihgbnffghqwert/mewLab/blob/main/README.md</a></li>
+</ul>
+
+<p><strong>2. Інструкції для DevOps</strong></p>
+<ul>
+  <li>У теці <code>docs</code> з відповідними файлами:</li>
+  <li><code>deployment.md</code> — розгортання в production: <a href="https://github.com/ghihgbnffghqwert/mewLab/blob/main/docs/deployment.md">https://github.com/ghihgbnffghqwert/mewLab/blob/main/docs/deployment.md</a></li>
+  <li><code>update.md</code> — оновлення системи: <a href="https://github.com/ghihgbnffghqwert/mewLab/blob/main/docs/update.md">https://github.com/ghihgbnffghqwert/mewLab/blob/main/docs/update.md</a></li>
+  <li><code>backup.md</code> — резервне копіювання: <a href="https://github.com/ghihgbnffghqwert/mewLab/blob/main/docs/backup.md">https://github.com/ghihgbnffghqwert/mewLab/blob/main/docs/backup.md</a></li>
+</ul>
+
+<p><strong>3. Додаткові скрипти та конфігурації</strong></p>
+<ul>
+  <li>У теці <code>docs/scripts</code>: <a href="https://github.com/ghihgbnffghqwert/mewLab/tree/main/docs/scripts">https://github.com/ghihgbnffghqwert/mewLab/tree/main/docs/scripts</a></li>
+  <li><code>start-dev.sh</code>, <code>start-prod.sh</code>, <code>backup.sh</code>; у корені — <code>Procfile</code> (Foreman).</li>
+</ul>
+
+<p><strong>Репозиторій проєкту</strong></p>
+<ul>
+  <li><a href="https://github.com/ghihgbnffghqwert/mewLab">https://github.com/ghihgbnffghqwert/mewLab</a></li>
+</ul>
+
+<h2>Відповідність завданням</h2>
+<table>
+  <tr><th>Завдання</th><th>Виконання</th></tr>
+  <tr><td>Опис структурних елементів з діаграмою архітектури</td><td>docs/architecture.md</td></tr>
+  <tr><td>Інструкція для розробника (свіжа ОС) у README.md</td><td>Розділ у README.md (1–6 кроків)</td></tr>
+  <tr><td>Тека docs, інструкції для DevOps (розгортання)</td><td>docs/deployment.md</td></tr>
+  <tr><td>Інструкції з оновлення та процедура відкату</td><td>docs/update.md</td></tr>
+  <tr><td>Рекомендації з резервного копіювання</td><td>docs/backup.md</td></tr>
+  <tr><td>Скрипти автоматизації (sh, Procfile)</td><td>docs/scripts/*.sh, Procfile</td></tr>
+  <tr><td>Форма звіту: README, docs, docs/scripts</td><td>Уся документація в репозиторії</td></tr>
+</table>
+
+<div class="sign">
+  <p>Підпис: _________________</p>
+  <p>Дата: «___» __________ 20___ р.</p>
+</div>
+
+</body>
+</html>
