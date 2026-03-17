@@ -4,3 +4,6 @@
 *.log
 uploads/*
 !uploads/.gitkeep
+/var/cache/*.json
+/var/log/*.log
+/backups/

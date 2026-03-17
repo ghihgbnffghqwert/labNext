@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звіт з лабораторної роботи 8</title>
+<style>
+  body { font-family: 'Times New Roman', Times, serif; font-size: 14pt; line-height: 1.35; max-width: 21cm; margin: 2cm auto; padding: 0 1.5cm; }
+  h1 { font-size: 16pt; text-align: center; margin-top: 24pt; margin-bottom: 18pt; }
+  h2 { font-size: 14pt; margin-top: 14pt; margin-bottom: 8pt; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  ul { margin: 6pt 0; padding-left: 1.5em; }
+  li { margin-bottom: 4pt; }
+  a { color: #0000FF; }
+  .note { font-size: 11pt; color: #666; margin-bottom: 12pt; }
+  table { border-collapse: collapse; width: 100%; margin: 10pt 0; }
+  th, td { border: 1px solid #000; padding: 6pt 8pt; text-align: left; font-size: 12pt; }
+  th { background: #f0f0f0; }
+  .sign { margin-top: 24pt; }
+</style>
+</head>
+<body>
+
+<p class="note"><strong>Як отримати файл Word:</strong> відкрийте цей файл у Microsoft Word (Файл → Відкрити), потім «Зберегти як» → «Документ Word (*.docx)».</p>
+
+<h1>ЗВІТ<br>з лабораторної роботи № 8</h1>
+
+<h2>Тема: Профілювання та оптимізація продуктивності</h2>
+
+<p><strong>Мета роботи:</strong> оволодіти практичними навичками профілювання програмного коду, навчитися виявляти вузькі місця (bottlenecks) у продуктивності застосунку та застосовувати оптимізації для покращення швидкодії, використання пам’яті та загальної продуктивності.</p>
+
+<h2>Теоретичні відомості (коротко)</h2>
+<ul>
+  <li>Профілювання дозволяє визначити ділянки коду, що споживають найбільше ресурсів (CPU/пам’ять/DB/I-O).</li>
+  <li>Ключові метрики: avg/p95 час відповіді, пам’ять (usage/peak), кількість і час SQL-запитів.</li>
+  <li>Оптимізація включає покращення алгоритмів, структур даних, SQL-запитів, кешування результатів.</li>
+</ul>
+
+<h2>Виконані завдання</h2>
+<ul>
+  <li>Досліджено інструменти профілювання для PHP (CPU, пам’ять, профілювання запитів до БД).</li>
+  <li>Визначено ключові метрики продуктивності та додано їх збір у проєкт.</li>
+  <li>Створено тестові сценарії/набори даних для вимірювань: small/medium/large.</li>
+  <li>Налаштовано базові інструменти: вбудовані метрики запиту, логування, HTTP-бенчмарк.</li>
+  <li>Проведено базове профілювання (baseline) і зібрано метрики.</li>
+  <li>Виявлено мінімум 3 “гарячі точки” та виконано оптимізації.</li>
+  <li>Проведено повторне профілювання після оптимізацій і обчислено % покращення.</li>
+  <li>Оформлено документацію методології та результатів у <code>docs/performance.md</code>.</li>
+</ul>
+
+<h2>Результати профілювання (приклад вимірювань)</h2>
+<p>Набір даних: <strong>large</strong> (2000 services, 5000 news), 50 запитів після 5 warmup.</p>
+<table>
+  <tr><th>Режим</th><th>avg (ms)</th><th>p95 (ms)</th><th>Пояснення</th></tr>
+  <tr><td>Baseline (cache=0)</td><td>40.879</td><td>47.782</td><td>Без кешу, SELECT та обробка великих таблиць кожен запит</td></tr>
+  <tr><td>Optimized (cache=1)</td><td>4.713</td><td>6.132</td><td>Кешування результатів, оптимізація вибірок, індексація</td></tr>
+</table>
+<p><strong>Покращення:</strong> приблизно <strong>88.47%</strong> за середнім часом відповіді.</p>
+
+<h2>Файли, що підтверджують виконання</h2>
+<ul>
+  <li><strong>Документація методології та результатів:</strong> <code>docs/performance.md</code></li>
+  <li><strong>Генератор даних:</strong> <code>tools/seed.php</code></li>
+  <li><strong>HTTP-бенчмарк:</strong> <code>tools/http_bench.php</code></li>
+  <li><strong>Збір метрик:</strong> <code>lib/perf.php</code> (лог: <code>var/log/perf.log</code>)</li>
+  <li><strong>Кеш:</strong> <code>lib/cache.php</code></li>
+  <li><strong>Dashboard (додатково):</strong> <code>public/perf_dashboard.html</code>, <code>actions/perf_log.php</code></li>
+  <li><strong>Docker для відтворення:</strong> <code>docker-compose.yml</code> (web + MySQL)</li>
+</ul>
+
+<h2>Посилання (після заливки в репозиторій)</h2>
+<ul>
+  <li><strong>Репозиторій:</strong> <a href="https://github.com/ghihgbnffghqwert/labNext">https://github.com/ghihgbnffghqwert/labNext</a></li>
+  <li><strong>Коміти:</strong> <a href="https://github.com/ghihgbnffghqwert/labNext/commits/main">https://github.com/ghihgbnffghqwert/labNext/commits/main</a></li>
+  <li><strong>docs/performance.md:</strong> <a href="https://github.com/ghihgbnffghqwert/labNext/blob/main/docs/performance.md">https://github.com/ghihgbnffghqwert/labNext/blob/main/docs/performance.md</a></li>
+</ul>
+
+<div class="sign">
+  <p>Підпис: _________________</p>
+  <p>Дата: «___» __________ 20___ р.</p>
+</div>
+
+</body>
+</html>

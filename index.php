@@ -14,51 +14,53 @@
 define('DIR', __DIR__);
 require DIR . '/db.php';
 require DIR . '/lib/helpers.php';
+require DIR . '/lib/perf.php';
+require DIR . '/lib/cache.php';
+
+perf_start();
 
 if (defined('DEMO_MODE') && DEMO_MODE && !$conn) {
     $site = [
         'site_name' => 'Лабовий сайт',
         'hero_title' => 'Ласкаво просимо',
-        'hero_subtitle' => 'Документування коду — лабораторна робота 5',
+        'hero_subtitle' => 'Профілювання та оптимізація продуктивності — лабораторна робота 8',
         'about_text' => 'Демонстрація лендінгу з секціями: про компанію, послуги, новини, контакти, чат.',
         'about_small' => 'Режим без БД (демо).',
         'about_image' => 'public/no-image.png',
     ];
-    $services = new class implements Iterator {
-        private $rows = [
-            ['title' => 'Консультація', 'description' => 'Опис послуги 1.', 'image' => ''],
-            ['title' => 'Розробка', 'description' => 'Опис послуги 2.', 'image' => ''],
-            ['title' => 'Підтримка', 'description' => 'Опис послуги 3.', 'image' => ''],
-        ];
-        private $i = 0;
-        public function fetch_assoc() { $r = $this->rows[$this->i++] ?? null; return $r; }
-        public function rewind() { $this->i = 0; }
-        public function current() { return $this->rows[$this->i] ?? null; }
-        public function key() { return $this->i; }
-        public function next() { $this->i++; }
-        public function valid() { return isset($this->rows[$this->i]); }
-    };
+    $services = [
+        ['title' => 'Консультація', 'description' => 'Опис послуги 1.', 'image' => ''],
+        ['title' => 'Розробка', 'description' => 'Опис послуги 2.', 'image' => ''],
+        ['title' => 'Підтримка', 'description' => 'Опис послуги 3.', 'image' => ''],
+    ];
     $newsDate = date('Y-m-d');
-    $news = new class($newsDate) implements Iterator {
-        private $rows;
-        private $i = 0;
-        public function __construct($d) {
-            $this->rows = [
-                ['title' => 'Новина 1', 'text' => 'Текст новини.', 'date' => $d, 'image' => 'no-image.png'],
-                ['title' => 'Новина 2', 'text' => 'Ще одна новина.', 'date' => $d, 'image' => 'no-image.png'],
-            ];
-        }
-        public function fetch_assoc() { $r = $this->rows[$this->i++] ?? null; return $r; }
-        public function rewind() { $this->i = 0; }
-        public function current() { return $this->rows[$this->i] ?? null; }
-        public function key() { return $this->i; }
-        public function next() { $this->i++; }
-        public function valid() { return isset($this->rows[$this->i]); }
-    };
+    $news = [
+        ['title' => 'Новина 1', 'text' => 'Текст новини.', 'date' => $newsDate, 'image' => ''],
+        ['title' => 'Новина 2', 'text' => 'Ще одна новина.', 'date' => $newsDate, 'image' => ''],
+    ];
 } else {
-    $site = $conn->query("SELECT * FROM settings LIMIT 1")->fetch_assoc();
-    $services = $conn->query("SELECT * FROM services");
-    $news = $conn->query("SELECT * FROM news ORDER BY date DESC");
+    $site = cache_remember('db.site', 30, function () use ($conn) {
+        $t0 = hrtime(true);
+        $row = $conn->query("SELECT * FROM settings LIMIT 1")->fetch_assoc();
+        perf_add_query('SELECT * FROM settings LIMIT 1', (hrtime(true) - $t0) / 1e6);
+        return $row ?: [];
+    });
+
+    $services = cache_remember('db.services', 30, function () use ($conn) {
+        $t0 = hrtime(true);
+        $res = $conn->query("SELECT id, title, description, image FROM services ORDER BY id DESC");
+        $rows = $res ? $res->fetch_all(MYSQLI_ASSOC) : [];
+        perf_add_query('SELECT id, title, description, image FROM services ORDER BY id DESC', (hrtime(true) - $t0) / 1e6);
+        return $rows;
+    });
+
+    $news = cache_remember('db.news', 30, function () use ($conn) {
+        $t0 = hrtime(true);
+        $res = $conn->query("SELECT id, title, text, date, image FROM news ORDER BY date DESC");
+        $rows = $res ? $res->fetch_all(MYSQLI_ASSOC) : [];
+        perf_add_query('SELECT id, title, text, date, image FROM news ORDER BY date DESC', (hrtime(true) - $t0) / 1e6);
+        return $rows;
+    });
 }
 ?>
 <!DOCTYPE html>
@@ -124,7 +126,7 @@ if (defined('DEMO_MODE') && DEMO_MODE && !$conn) {
   <div class="container">
     <h2 class="text-success mb-4">Послуги</h2>
     <div class="row g-4">
-      <?php while ($s = $services->fetch_assoc()): ?>
+      <?php foreach ($services as $s): ?>
       <div class="col-md-4">
         <div class="card h-100 shadow-sm">
           <?php if ($s['image']): ?>
@@ -138,7 +140,7 @@ if (defined('DEMO_MODE') && DEMO_MODE && !$conn) {
           </div>
         </div>
       </div>
-      <?php endwhile; ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -148,7 +150,7 @@ if (defined('DEMO_MODE') && DEMO_MODE && !$conn) {
   <div class="container">
     <h2 class="text-success mb-4">Новини</h2>
     <div class="row g-4">
-      <?php while ($n = $news->fetch_assoc()): ?>
+      <?php foreach ($news as $n): ?>
       <div class="col-md-4">
         <div class="card h-100 shadow-sm">
           <?php if (!empty($n['image'])): ?>
@@ -163,7 +165,7 @@ if (defined('DEMO_MODE') && DEMO_MODE && !$conn) {
           </div>
         </div>
       </div>
-      <?php endwhile; ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -198,6 +200,12 @@ if (defined('DEMO_MODE') && DEMO_MODE && !$conn) {
     <div>© <?= date('Y') ?> <?= h($site['site_name']) ?></div>
     <div><a href="admin/" class="link-light">Адмін</a></div>
   </div>
+  <?php if (isset($_GET['perf'])): ?>
+    <div class="container mt-2">
+      <?php perf_log('index'); ?>
+      <?= perf_render_badge() ?>
+    </div>
+  <?php endif; ?>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="public/chat.js"></script>

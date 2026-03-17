@@ -126,3 +126,10 @@ docker compose -p lab up --build -d
 | Скрипти автоматизації | `docs/scripts/` |
 | Інструкція з генерації документації | `docs/generate_docs.md` |
 | PHPDoc, OpenAPI | `docs/phpdoc/`, `docs/api/` |
+
+---
+
+## Lab 8 — профілювання та оптимізація
+
+- Методологія, метрики, сценарії, результати «до/після»: **`docs/performance.md`**
+- Dashboard метрик (після кількох відкриттів `/?perf=1`): `public/perf_dashboard.html`

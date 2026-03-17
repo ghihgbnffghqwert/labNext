@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1100px;margin:24px auto;padding:0 12px;}
+    .row{display:flex;gap:16px;flex-wrap:wrap}
+    .card{border:1px solid #ddd;border-radius:12px;padding:14px;flex:1;min-width:320px}
+    h1{font-size:20px;margin:0 0 12px}
+    .muted{color:#666;font-size:13px}
+  </style>
+</head>
+<body>
+  <h1>Performance dashboard</h1>
+  <div class="muted">Дані беруться з <code>/actions/perf_log.php</code>. Щоб наповнити лог — відкривай <code>/?perf=1</code> (можна з <code>&cache=0</code> або <code>&cache=1</code>).</div>
+
+  <div class="row" style="margin-top:16px">
+    <div class="card">
+      <canvas id="t"></canvas>
+    </div>
+    <div class="card">
+      <canvas id="q"></canvas>
+    </div>
+  </div>
+
+<script>
+async function load() {
+  const res = await fetch('/actions/perf_log.php?limit=300');
+  const data = await res.json();
+  const labels = data.map((x,i)=>i+1);
+
+  const ms = data.map(x=>Number(x.ms_total||0));
+  const qn = data.map(x=>Number(x.query_count||0));
+  const qms = data.map(x=>Number(x.query_ms_total||0));
+
+  new Chart(document.getElementById('t'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: 'ms_total', data: ms, borderColor: '#198754', tension: 0.25 }] },
+    options: { responsive:true, plugins:{legend:{display:true}}, scales:{y:{title:{display:true,text:'ms'}}} }
+  });
+
+  new Chart(document.getElementById('q'), {
+    type: 'line',
+    data: { labels, datasets: [
+      { label: 'query_count', data: qn, borderColor: '#0d6efd', tension: 0.25 },
+      { label: 'query_ms_total', data: qms, borderColor: '#dc3545', tension: 0.25 }
+    ] },
+    options: { responsive:true, plugins:{legend:{display:true}}, scales:{y:{title:{display:true,text:'count / ms'}}} }
+  });
+}
+load();
+</script>
+</body>
+</html>
