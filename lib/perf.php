@@ -98,5 +98,5 @@ function perf_log(string $label): void
         $s
     );
     $file = DIR . '/var/log/perf.log';
-    @file_put_contents($file, json_encode($row, JSON_UNESCAPED_SLASHES) . \"\\n\", FILE_APPEND);
+    @file_put_contents($file, json_encode($row, JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND);
 }
